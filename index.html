@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Loading...</title>
+</head>
+<body>
+  <p>フォームへ移動中...</p>
+
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <script>
+    async function main() {
+      await liff.init({ liffId: "2010027859-Z9VT5PTI" });
+
+      if (!liff.isLoggedIn()) {
+        liff.login();
+        return;
+      }
+
+      const profile = await liff.getProfile();
+      const userId = profile.userId;
+      const name = encodeURIComponent(profile.displayName || "");
+
+      const url = "https://form.jotform.com/261275953512055";
+
+      window.location.href =
+        url + "?lineUserId=" + userId + "&lineName=" + name;
+    }
+
+    main();
+  </script>
+</body>
+</html>
